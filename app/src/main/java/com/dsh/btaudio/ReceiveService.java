@@ -23,6 +23,7 @@ import android.util.Log;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * B 端：连上 A 端，接收 PCM 并实时播放。
