@@ -19,10 +19,15 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Install Android SDK packages
+      - name: Locate SDK and install packages
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          SDK="/usr/local/lib/android/sdk"
+          BIN="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$BIN" ]; then BIN=$(find /usr/local/lib/android /opt -name sdkmanager -type f 2>/dev/null | head -1); fi
+          echo "sdkmanager = $BIN"
+          yes | "$BIN" --licenses > /dev/null || true
+          "$BIN" "platforms;android-34" "build-tools;34.0.0"
+          echo "sdk.dir=$SDK" > local.properties
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
